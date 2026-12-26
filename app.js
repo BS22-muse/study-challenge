@@ -1413,3 +1413,18 @@ function applyLoadedData(subj, banks, hsVocab){
     })
     .catch(showLoadError);
 })();
+
+/* stage3 P2: Q版浮動角色避讓答題區/解析卡（外層邏輯，不動 vendor_core） */
+(function companionAvoid(){
+  var els=[document.getElementById("frieren"),document.getElementById("boy")].filter(Boolean);
+  if(!els.length) return;
+  function overlap(a,b){return a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;}
+  setInterval(function(){
+    var zones=["q-options","review","wb-panel"].map(function(id){return document.getElementById(id);}).filter(function(z){return z&&z.offsetParent!==null;});
+    if(!zones.length){els.forEach(function(e){e.classList.remove("avoid");});return;}
+    els.forEach(function(e){
+      var r=e.getBoundingClientRect();
+      e.classList.toggle("avoid",zones.some(function(z){return overlap(r,z.getBoundingClientRect());}));
+    });
+  },400);
+})();

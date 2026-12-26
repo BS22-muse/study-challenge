@@ -644,7 +644,7 @@ body.hurt .hurt-vignette{opacity:1}
 .cta-compact #btn-continue,.cta-compact #btn-continue-en,.cta-compact #btn-continue-chem,.cta-compact #btn-continue-bio,.cta-compact #btn-continue-his,.cta-compact #btn-continue-geo,.cta-compact #btn-continue-phy,.cta-compact #btn-continue-math{display:none}
 /* 科目卡存檔徽章：絕對定位不增加 picker 高度；資訊非按鈕 */
 .subj-btn{position:relative}
-.save-badge{position:absolute;top:-9px;right:-6px;z-index:2;pointer-events:none;background:linear-gradient(180deg,#f5c451,#d99a06);color:#2a1c00;border:1px solid #b97e04;border-radius:99px;padding:1px 8px;font-size:.7rem;font-weight:900;line-height:1.5;box-shadow:0 3px 10px rgba(0,0,0,.35);white-space:nowrap}
+.save-badge{position:absolute;top:-9px;right:6px;z-index:2;pointer-events:none;background:linear-gradient(180deg,#f5c451,#d99a06);color:#2a1c00;border:1px solid #b97e04;border-radius:99px;padding:1px 8px;font-size:.7rem;font-weight:900;line-height:1.5;box-shadow:0 3px 10px rgba(0,0,0,.35);white-space:nowrap}
 .save-badge.hidden{display:none}
 @media (max-width:560px){
   #btn-continue-main{flex:1 1 100%}
@@ -659,3 +659,9 @@ body.hurt .hurt-vignette{opacity:1}
 .save-details{margin-top:6px}
 .save-details summary{cursor:pointer;font-weight:700;color:#8a6208}
 @media (prefers-color-scheme:dark){.save-details summary{color:var(--gold)}}
+
+/* stage3 P2: companion avoidance (outer layer only) */
+.frieren{transition:opacity .18s ease,translate .35s ease}
+.frieren.avoid{translate:-92px 0;opacity:.28}
+.frieren.boy.avoid{translate:92px 0}
+.frieren.no-touch{scale:.82}
