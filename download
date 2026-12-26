@@ -1,0 +1,12 @@
+# 作業系統 / 編輯器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# 本機暫存與測試產出
+*.log
+tmp/
+# 玩家存檔匯出檔不要進 repo
+guowen-chuangguan-save*.json
+*-save*.json
+# 注意：banks/*.json、subjects.json、vendor_core/assets/*.webp 是遊戲資料，必須進 repo，不要 ignore

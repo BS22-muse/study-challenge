@@ -1,0 +1,1411 @@
+{
+ "title": "一段追憶之旅",
+ "offline": {
+  "note": "拆分版以靜態伺服器遊玩：題庫與科目設定是外部 JSON，瀏覽器在 file:// 下會擋 fetch 本機 JSON，直接雙擊 index.html 會看到啟動說明橫幅。",
+  "howToRun": [
+   "在本資料夾執行：python3 -m http.server 8000",
+   "瀏覽器開 http://localhost:8000/",
+   "或把整個資料夾部署到 GitHub Pages 等靜態主機"
+  ],
+  "singleFile": "要傳給朋友離線玩，請另外使用原單檔離線 HTML（題庫、魔王、音效、解析全在同一個檔案裡，不用安裝 App、不用連網）。"
+ },
+ "subjectKeys": [
+  "chinese",
+  "english",
+  "chem",
+  "bio",
+  "his",
+  "geo",
+  "phy",
+  "math"
+ ],
+ "subjects": [
+  {
+   "key": "chinese",
+   "name": "國文",
+   "cats": [
+    "wen",
+    "ti",
+    "zi",
+    "yue"
+   ],
+   "plan": [
+    {
+     "wen": 3,
+     "zi": 2,
+     "ti": 2,
+     "yue": 2,
+     "boss": 0
+    },
+    {
+     "wen": 3,
+     "zi": 2,
+     "ti": 3,
+     "yue": 1,
+     "boss": 1
+    },
+    {
+     "wen": 3,
+     "zi": 1,
+     "ti": 3,
+     "yue": 2,
+     "boss": 2
+    },
+    {
+     "wen": 3,
+     "zi": 2,
+     "ti": 2,
+     "yue": 2,
+     "boss": 3
+    },
+    {
+     "wen": 2,
+     "zi": 2,
+     "ti": 3,
+     "yue": 2,
+     "boss": 4
+    }
+   ],
+   "bosses": [
+    {
+     "id": "qual",
+     "img": "vendor_core/assets/boss-qual.webp",
+     "name": "莫爾加",
+     "title": "蝕影賢者 · 羊角面具與紫色魔法陣",
+     "cat": "wen",
+     "stage": 10,
+     "pos": "66% 28%",
+     "place": "峽谷遺跡",
+     "placeFull": "峽谷遺跡（南部邊境以北）",
+     "placeDesc": "守在晨曦王都北上之路的第一道關卡，羊角面具下看不見表情，抬手就是一整座紫色魔法陣。代表術式：蝕影魔法。",
+     "taunt": "「我的魔法陣已經展開。文言文逐句拆解——你拆得開嗎？」"
+    },
+    {
+     "id": "lugner",
+     "img": "vendor_core/assets/boss-lugner.webp",
+     "name": "蒼炎赤龍",
+     "title": "蒼炎赤龍 · 裂谷上空噴吐蒼藍火焰",
+     "cat": "ti",
+     "stage": 20,
+     "pos": "52% 38%",
+     "place": "裂谷",
+     "placeFull": "裂谷（北方山道）",
+     "placeDesc": "盤踞在裂谷峭壁上的赤龍，雙翼遮天，口中噴出的不是紅焰，而是蒼藍色的龍炎。代表術式：蒼炎吐息。",
+     "taunt": "「吼——！題詞對聯差一個字，就等著被蒼炎吞沒吧！」"
+    },
+    {
+     "id": "aura",
+     "img": "vendor_core/assets/boss-aura.webp",
+     "name": "賽琳娜",
+     "title": "裁決之衡 · 以金色天秤裁決一切",
+     "cat": "zi",
+     "stage": 30,
+     "pos": "50% 14%",
+     "place": "古城遺跡",
+     "placeFull": "古城遺跡（旅途中段）",
+     "placeDesc": "綠色禮服的賢者站在斷柱殘垣之間，手中的金色天秤秤的不是金銀，而是答題者的分寸。代表術式：裁決之衡。",
+     "taunt": "「把你的答案放上天秤。字音字形差一絲，天秤就會倒向我這邊。」"
+    },
+    {
+     "id": "revolte",
+     "img": "vendor_core/assets/boss-revolte.webp",
+     "name": "維克多",
+     "title": "猩紅使者 · 夜幕小鎮中操縱猩紅魔法",
+     "cat": "yue",
+     "stage": 40,
+     "pos": "52% 22%",
+     "place": "北方小鎮",
+     "placeFull": "北方小鎮（月夜石板街）",
+     "placeDesc": "猩紅的魔力如緞帶般纏繞在他指尖，月夜下的小鎮街道，就是他的戰場。代表術式：猩紅魔法。",
+     "taunt": "「月亮升起來了。讀不透文意的人，走不出這條石板街。」"
+    },
+    {
+     "id": "fake",
+     "img": "vendor_core/assets/boss-fake.webp",
+     "name": "幻鏡之影",
+     "title": "最終魔王 · 古王陵墓深處的鏡影法師",
+     "cat": "ti",
+     "stage": 50,
+     "pos": "50% 32%",
+     "place": "古王陵墓",
+     "placeFull": "古王陵墓（旅途最北端）",
+     "placeDesc": "陵墓深處的精靈法師，月亮法杖揮出的每一道術式都像鏡中倒影——分不清真偽，就走不出陵墓。代表術式：幻鏡魔法。",
+     "taunt": "「我看過你答的每一道題。來吧，分辨真偽，走到最後。」"
+    }
+   ],
+   "expKey": "chinese",
+   "progressLeft": "文言 15 · 題詞對聯 15 · 字音成語 10 · 白話閱讀 10",
+   "bankFile": "banks/zh.json",
+   "egg": {
+    "name": "寶箱怪（句讀寶箱怪）",
+    "desc": "闖關途中會隨機現身的寶箱書，肚裡全是標點符號——遇到牠，就代表你的斷句題來了，答對才放你走。"
+   }
+  },
+  {
+   "key": "english",
+   "name": "英文",
+   "cats": [
+    "phr",
+    "ten",
+    "gra"
+   ],
+   "plan": [
+    {
+     "phr": 3,
+     "ten": 3,
+     "gra": 3,
+     "boss": 0
+    },
+    {
+     "phr": 3,
+     "ten": 3,
+     "gra": 3,
+     "boss": 1
+    },
+    {
+     "phr": 3,
+     "ten": 3,
+     "gra": 3,
+     "boss": 2
+    },
+    {
+     "phr": 3,
+     "ten": 3,
+     "gra": 3,
+     "boss": 3
+    },
+    {
+     "phr": 3,
+     "ten": 3,
+     "gra": 3,
+     "boss": 4
+    }
+   ],
+   "bosses": [
+    {
+     "id": "qual",
+     "img": "vendor_core/assets/boss-qual.webp",
+     "name": "莫爾加",
+     "title": "蝕影賢者 · 羊角面具與紫色魔法陣",
+     "cat": "gra",
+     "stage": 10,
+     "pos": "66% 28%",
+     "place": "峽谷遺跡",
+     "placeFull": "峽谷遺跡（南部邊境以北）",
+     "placeDesc": "守在晨曦王都北上之路的第一道關卡，羊角面具下看不見表情，抬手就是一整座紫色魔法陣。代表術式：蝕影魔法。",
+     "taunt": "「我的魔法陣已經展開。文法逐句拆解——你拆得開嗎？」"
+    },
+    {
+     "id": "lugner",
+     "img": "vendor_core/assets/boss-lugner.webp",
+     "name": "蒼炎赤龍",
+     "title": "蒼炎赤龍 · 裂谷上空噴吐蒼藍火焰",
+     "cat": "phr",
+     "stage": 20,
+     "pos": "52% 38%",
+     "place": "裂谷",
+     "placeFull": "裂谷（北方山道）",
+     "placeDesc": "盤踞在裂谷峭壁上的赤龍，雙翼遮天，口中噴出的不是紅焰，而是蒼藍色的龍炎。代表術式：蒼炎吐息。",
+     "taunt": "「吼——！片語差一個介系詞，就等著被蒼炎吞沒吧！」"
+    },
+    {
+     "id": "aura",
+     "img": "vendor_core/assets/boss-aura.webp",
+     "name": "賽琳娜",
+     "title": "裁決之衡 · 以金色天秤裁決一切",
+     "cat": "ten",
+     "stage": 30,
+     "pos": "50% 14%",
+     "place": "古城遺跡",
+     "placeFull": "古城遺跡（旅途中段）",
+     "placeDesc": "綠色禮服的賢者站在斷柱殘垣之間，手中的金色天秤秤的不是金銀，而是答題者的分寸。代表術式：裁決之衡。",
+     "taunt": "「把你的答案放上天秤。時態差一格，天秤就會倒向我這邊。」"
+    },
+    {
+     "id": "revolte",
+     "img": "vendor_core/assets/boss-revolte.webp",
+     "name": "維克多",
+     "title": "猩紅使者 · 夜幕小鎮中操縱猩紅魔法",
+     "cat": "phr",
+     "stage": 40,
+     "pos": "52% 22%",
+     "place": "北方小鎮",
+     "placeFull": "北方小鎮（月夜石板街）",
+     "placeDesc": "猩紅的魔力如緞帶般纏繞在他指尖，月夜下的小鎮街道，就是他的戰場。代表術式：猩紅魔法。",
+     "taunt": "「月亮升起來了。片語背不熟的人，走不出這條石板街。」"
+    },
+    {
+     "id": "fake",
+     "img": "vendor_core/assets/boss-fake.webp",
+     "name": "幻鏡之影",
+     "title": "最終魔王 · 古王陵墓深處的鏡影法師",
+     "cat": "ten",
+     "stage": 50,
+     "pos": "50% 32%",
+     "place": "古王陵墓",
+     "placeFull": "古王陵墓（旅途最北端）",
+     "placeDesc": "陵墓深處的精靈法師，月亮法杖揮出的每一道術式都像鏡中倒影——分不清真偽，就走不出陵墓。代表術式：幻鏡魔法。",
+     "taunt": "「我看過你答的每一道題。來吧，分辨時態與片語，走到最後。」"
+    }
+   ],
+   "expKey": "english",
+   "progressLeft": "片語 17 · 時態 17 · 文法 16",
+   "bankFile": "banks/en.json",
+   "egg": {
+    "name": "寶箱怪（文法寶箱怪）",
+    "desc": "闖關途中會隨機現身的寶箱書，肚裡全是文法規則——遇到牠，就代表你的時態與被動語態題來了，答對才放你走。"
+   }
+  },
+  {
+   "key": "chem",
+   "name": "化學",
+   "cats": [
+    "mat",
+    "rxn",
+    "acid",
+    "org"
+   ],
+   "plan": [
+    {
+     "mat": 3,
+     "rxn": 2,
+     "acid": 2,
+     "org": 2,
+     "boss": 0
+    },
+    {
+     "mat": 2,
+     "rxn": 3,
+     "acid": 2,
+     "org": 2,
+     "boss": 1
+    },
+    {
+     "mat": 2,
+     "rxn": 2,
+     "acid": 3,
+     "org": 2,
+     "boss": 2
+    },
+    {
+     "mat": 2,
+     "rxn": 2,
+     "acid": 2,
+     "org": 3,
+     "boss": 3
+    },
+    {
+     "mat": 2,
+     "rxn": 2,
+     "acid": 2,
+     "org": 3,
+     "boss": 4
+    }
+   ],
+   "bosses": [
+    {
+     "id": "qual",
+     "img": "vendor_core/assets/boss-qual.webp",
+     "name": "莫爾加",
+     "title": "蝕影賢者 · 羊角面具與紫色魔法陣",
+     "cat": "mat",
+     "stage": 10,
+     "pos": "66% 28%",
+     "place": "峽谷遺跡",
+     "placeFull": "峽谷遺跡（南部邊境以北）",
+     "placeDesc": "守在晨曦王都北上之路的第一道關卡，羊角面具下看不見表情，抬手就是一整座紫色魔法陣。代表術式：蝕影魔法。",
+     "taunt": "「原子、分子、週期表——先分清物質的真面目，再來挑戰我。」"
+    },
+    {
+     "id": "lugner",
+     "img": "vendor_core/assets/boss-lugner.webp",
+     "name": "蒼炎赤龍",
+     "title": "蒼炎赤龍 · 裂谷上空噴吐蒼藍火焰",
+     "cat": "rxn",
+     "stage": 20,
+     "pos": "52% 38%",
+     "place": "裂谷",
+     "placeFull": "裂谷（北方山道）",
+     "placeDesc": "盤踞在裂谷峭壁上的赤龍，雙翼遮天，口中噴出的不是紅焰，而是蒼藍色的龍炎。代表術式：蒼炎吐息。",
+     "taunt": "「反應式配平了嗎？質量守恆之下，一克都不許少。」"
+    },
+    {
+     "id": "aura",
+     "img": "vendor_core/assets/boss-aura.webp",
+     "name": "賽琳娜",
+     "title": "裁決之衡 · 以金色天秤裁決一切",
+     "cat": "acid",
+     "stage": 30,
+     "pos": "50% 14%",
+     "place": "古城遺跡",
+     "placeFull": "古城遺跡（旅途中段）",
+     "placeDesc": "綠色禮服的賢者站在斷柱殘垣之間，手中的金色天秤秤的不是金銀，而是答題者的分寸。代表術式：裁決之衡。",
+     "taunt": "「酸與鹼的天平在我手中，pH 猜錯一步就全盤皆輸。」"
+    },
+    {
+     "id": "revolte",
+     "img": "vendor_core/assets/boss-revolte.webp",
+     "name": "維克多",
+     "title": "猩紅使者 · 夜幕小鎮中操縱猩紅魔法",
+     "cat": "org",
+     "stage": 40,
+     "pos": "52% 22%",
+     "place": "北方小鎮",
+     "placeFull": "北方小鎮（月夜石板街）",
+     "placeDesc": "猩紅的魔力如緞帶般纏繞在他指尖，月夜下的小鎮街道，就是他的戰場。代表術式：猩紅魔法。",
+     "taunt": "「氧化與還原、電池與有機——電子的流向，你追得上嗎？」"
+    },
+    {
+     "id": "fake",
+     "img": "vendor_core/assets/boss-fake.webp",
+     "name": "幻鏡之影",
+     "title": "最終魔王 · 古王陵墓深處的鏡影法師",
+     "cat": "mat",
+     "stage": 50,
+     "pos": "50% 32%",
+     "place": "古王陵墓",
+     "placeFull": "古王陵墓（旅途最北端）",
+     "placeDesc": "陵墓深處的精靈法師，月亮法杖揮出的每一道術式都像鏡中倒影——分不清真偽，就走不出陵墓。代表術式：幻鏡魔法。",
+     "taunt": "「我看過你答的每一道題。來吧，分辨物質與反應，走到最後。」"
+    }
+   ],
+   "expKey": "science",
+   "progressLeft": "物質與原子 13 · 反應計量 12 · 酸鹼鹽 12 · 氧化還原電化學有機 13",
+   "bankFile": "banks/chem.json",
+   "egg": {
+    "name": "寶箱怪（化學寶箱怪）",
+    "desc": "闖關途中會隨機現身的寶箱書，肚裡全是化學式——遇到牠，就代表你的反應式平衡與酸鹼題來了，答對才放你走。"
+   }
+  },
+  {
+   "key": "bio",
+   "name": "生物",
+   "cats": [
+    "bcel",
+    "bphy",
+    "bgen",
+    "beco"
+   ],
+   "expKey": "science",
+   "progressLeft": "細胞與生物體組成 13 · 植物與人體生理 12 · 遺傳演化與分類 12 · 生態與環境 13",
+   "hero": "一局固定 50 題，題型照國中生物（七年級為主）設計：細胞與生物體組成約 26%、植物與人體生理約 24%、遺傳演化與分類約 24%、生態與環境約 26%。每 10 題一位魔王守關——蝕影賢者莫爾加、蒼炎赤龍、裁決之衡賽琳娜、猩紅使者維克多，最後是幻鏡之影。你只有 3 滴血，答錯扣 1 滴；打贏魔王回 1 滴。每題答完都會逐一說明 A、B、C、D 四個選項各自對或錯的理由。題目範圍嚴格限國中生物（七年級為主），全部自創，不抄會考原題。",
+   "mix": "照國中生物（七年級為主）的範圍設計：細胞與生物體組成（細胞構造與功能、顯微鏡、生物體組成層次、酵素、光合作用與呼吸作用）；植物與人體生理（植物運輸與生殖、人體消化循環呼吸排泄、神經內分泌與生殖）；遺傳演化與分類（遺傳法則、DNA與染色體、演化證據、生物分類與常見類群）；生態與環境（生態系、食物鏈網、族群群集、物質循環、生物多樣性與保育）。每局從各類題庫隨機抽題、不重複。",
+   "expNote": "第一關魔王<b>莫爾加</b>需要<b>理化 10 分</b>才能挑戰（各區的第一關條件各看該科經驗，分開計算）；第一關理化經驗上限 10 分，滿了就不再累積，打過莫爾加才能前往第二關繼續累積。在生物區打贏小怪加的是理化經驗；魔法使等級各區共用，打過魔王就升一級。",
+   "foot": "生物題庫共 600 題：細胞與生物體組成 150 題、植物與人體生理 150 題、遺傳演化與分類 150 題、生態與環境 150 題，難、易各半（難 300 題、易 300 題）。範圍嚴格限國中生物（七年級為主），不含高中內容，題目皆為自創，不使用會考原題。每題附解析與四個選項的逐項理由。",
+   "endDesc": "幻鏡之影的鏡面碎了一地。你用細胞與生物體組成・植物與人體生理・遺傳演化與分類・生態與環境，一路打穿五位魔王——這趟旅程，值得在會考考卷上記一功。",
+   "apprentice": "見習自然學徒",
+   "mid": "中段魔王最考驗遺傳與生理，把概念再練穩。",
+   "plan": [
+    {
+     "boss": 0,
+     "bcel": 3,
+     "bphy": 2,
+     "bgen": 2,
+     "beco": 2
+    },
+    {
+     "boss": 1,
+     "bcel": 2,
+     "bphy": 3,
+     "bgen": 2,
+     "beco": 2
+    },
+    {
+     "boss": 2,
+     "bcel": 2,
+     "bphy": 2,
+     "bgen": 3,
+     "beco": 2
+    },
+    {
+     "boss": 3,
+     "bcel": 2,
+     "bphy": 2,
+     "bgen": 2,
+     "beco": 3
+    },
+    {
+     "boss": 4,
+     "bcel": 2,
+     "bphy": 2,
+     "bgen": 2,
+     "beco": 3
+    }
+   ],
+   "bosses": [
+    {
+     "id": "qual",
+     "img": "vendor_core/assets/boss-qual.webp",
+     "name": "莫爾加",
+     "title": "蝕影賢者 · 羊角面具與紫色魔法陣",
+     "cat": "bcel",
+     "stage": 10,
+     "pos": "66% 28%",
+     "place": "峽谷遺跡",
+     "placeFull": "峽谷遺跡（南部邊境以北）",
+     "placeDesc": "守在晨曦王都北上之路的第一道關卡，羊角面具下看不見表情，抬手就是一整座紫色魔法陣。代表術式：蝕影魔法。",
+     "taunt": "「細胞是生命的基本單位——先看清顯微鏡下的世界。」"
+    },
+    {
+     "id": "lugner",
+     "img": "vendor_core/assets/boss-lugner.webp",
+     "name": "蒼炎赤龍",
+     "title": "蒼炎赤龍 · 裂谷上空噴吐蒼藍火焰",
+     "cat": "bphy",
+     "stage": 20,
+     "pos": "52% 38%",
+     "place": "裂谷",
+     "placeFull": "裂谷（北方山道）",
+     "placeDesc": "盤踞在裂谷峭壁上的赤龍，雙翼遮天，口中噴出的不是紅焰，而是蒼藍色的龍炎。代表術式：蒼炎吐息。",
+     "taunt": "「植物與人體的運作，環環相扣，錯一環就全亂。」"
+    },
+    {
+     "id": "aura",
+     "img": "vendor_core/assets/boss-aura.webp",
+     "name": "賽琳娜",
+     "title": "裁決之衡 · 以金色天秤裁決一切",
+     "cat": "bgen",
+     "stage": 30,
+     "pos": "50% 14%",
+     "place": "古城遺跡",
+     "placeFull": "古城遺跡（旅途中段）",
+     "placeDesc": "綠色禮服的賢者站在斷柱殘垣之間，手中的金色天秤秤的不是金銀，而是答題者的分寸。代表術式：裁決之衡。",
+     "taunt": "「遺傳與演化，血脈裡的密碼你解得開嗎？」"
+    },
+    {
+     "id": "revolte",
+     "img": "vendor_core/assets/boss-revolte.webp",
+     "name": "維克多",
+     "title": "猩紅使者 · 夜幕小鎮中操縱猩紅魔法",
+     "cat": "beco",
+     "stage": 40,
+     "pos": "52% 22%",
+     "place": "北方小鎮",
+     "placeFull": "北方小鎮（月夜石板街）",
+     "placeDesc": "猩紅的魔力如緞帶般纏繞在他指尖，月夜下的小鎮街道，就是他的戰場。代表術式：猩紅魔法。",
+     "taunt": "「生態系的平衡比你想的脆弱，來試試看。」"
+    },
+    {
+     "id": "fake",
+     "img": "vendor_core/assets/boss-fake.webp",
+     "name": "幻鏡之影",
+     "title": "最終魔王 · 古王陵墓深處的鏡影法師",
+     "cat": "bcel",
+     "stage": 50,
+     "pos": "50% 32%",
+     "place": "古王陵墓",
+     "placeFull": "古王陵墓（旅途最北端）",
+     "placeDesc": "陵墓深處的精靈法師，月亮法杖揮出的每一道術式都像鏡中倒影——分不清真偽，就走不出陵墓。代表術式：幻鏡魔法。",
+     "taunt": "「我看過你答的每一道題。來吧，從細胞走到生態系。」"
+    }
+   ],
+   "bankFile": "banks/bio.json",
+   "egg": {
+    "name": "寶箱怪（生物寶箱怪）",
+    "desc": "闖關途中會隨機現身的寶箱書，肚裡全是細胞圖——遇到牠，就代表你的遺傳與生態題來了，答對才放你走。"
+   }
+  },
+  {
+   "key": "his",
+   "name": "歷史",
+   "cats": [
+    "htw",
+    "hcn",
+    "hwd",
+    "hmo"
+   ],
+   "expKey": "social",
+   "progressLeft": "台灣史 13 · 中國史 12 · 世界古代與中古史 12 · 近現代世界史 13",
+   "hero": "一局固定 50 題，題型照國中歷史（台灣史、中國史、世界史）設計：台灣史約 26%、中國史約 24%、世界古代與中古史約 24%、近現代世界史約 26%。每 10 題一位魔王守關——蝕影賢者莫爾加、蒼炎赤龍、裁決之衡賽琳娜、猩紅使者維克多，最後是幻鏡之影。你只有 3 滴血，答錯扣 1 滴；打贏魔王回 1 滴。每題答完都會逐一說明 A、B、C、D 四個選項各自對或錯的理由。題目範圍嚴格限國中歷史（台灣史、中國史、世界史），全部自創，不抄會考原題。",
+   "mix": "照國中歷史（台灣史、中國史、世界史）的範圍設計：台灣史（史前與原住民族、荷西鄭氏、清領、日治、戰後台灣發展）；中國史（先秦至清代的政治制度、經濟文化、重要事件與人物）；世界古代與中古史（古文明、希臘羅馬、中古歐洲、伊斯蘭、蒙古帝國）；近現代世界史（大航海、革命與工業化、帝國主義、世界大戰、冷戰與當代）。每局從各類題庫隨機抽題、不重複。",
+   "expNote": "第一關魔王<b>莫爾加</b>需要<b>社會 10 分</b>才能挑戰（各區的第一關條件各看該科經驗，分開計算）；第一關社會經驗上限 10 分，滿了就不再累積，打過莫爾加才能前往第二關繼續累積。在歷史區打贏小怪加的是社會經驗；魔法使等級各區共用，打過魔王就升一級。",
+   "foot": "歷史題庫共 600 題：台灣史 150 題、中國史 150 題、世界古代與中古史 150 題、近現代世界史 150 題，難、易各半（難 300 題、易 300 題）。範圍嚴格限國中歷史（台灣史、中國史、世界史），不含高中內容，題目皆為自創，不使用會考原題。每題附解析與四個選項的逐項理由。",
+   "endDesc": "幻鏡之影的鏡面碎了一地。你用台灣史・中國史・世界古代與中古史・近現代世界史，一路打穿五位魔王——這趟旅程，值得在會考考卷上記一功。",
+   "apprentice": "見習史官",
+   "mid": "中段魔王最考驗史料判讀與因果，把時序再練穩。",
+   "plan": [
+    {
+     "boss": 0,
+     "htw": 3,
+     "hcn": 2,
+     "hwd": 2,
+     "hmo": 2
+    },
+    {
+     "boss": 1,
+     "htw": 2,
+     "hcn": 3,
+     "hwd": 2,
+     "hmo": 2
+    },
+    {
+     "boss": 2,
+     "htw": 2,
+     "hcn": 2,
+     "hwd": 3,
+     "hmo": 2
+    },
+    {
+     "boss": 3,
+     "htw": 2,
+     "hcn": 2,
+     "hwd": 2,
+     "hmo": 3
+    },
+    {
+     "boss": 4,
+     "htw": 2,
+     "hcn": 2,
+     "hwd": 2,
+     "hmo": 3
+    }
+   ],
+   "bosses": [
+    {
+     "id": "qual",
+     "img": "vendor_core/assets/boss-qual.webp",
+     "name": "莫爾加",
+     "title": "蝕影賢者 · 羊角面具與紫色魔法陣",
+     "cat": "htw",
+     "stage": 10,
+     "pos": "66% 28%",
+     "place": "峽谷遺跡",
+     "placeFull": "峽谷遺跡（南部邊境以北）",
+     "placeDesc": "守在晨曦王都北上之路的第一道關卡，羊角面具下看不見表情，抬手就是一整座紫色魔法陣。代表術式：蝕影魔法。",
+     "taunt": "「台灣的過去一層疊一層，你分得清年代嗎？」"
+    },
+    {
+     "id": "lugner",
+     "img": "vendor_core/assets/boss-lugner.webp",
+     "name": "蒼炎赤龍",
+     "title": "蒼炎赤龍 · 裂谷上空噴吐蒼藍火焰",
+     "cat": "hcn",
+     "stage": 20,
+     "pos": "52% 38%",
+     "place": "裂谷",
+     "placeFull": "裂谷（北方山道）",
+     "placeDesc": "盤踞在裂谷峭壁上的赤龍，雙翼遮天，口中噴出的不是紅焰，而是蒼藍色的龍炎。代表術式：蒼炎吐息。",
+     "taunt": "「朝代更迭、制度興衰，史書裡全是陷阱。」"
+    },
+    {
+     "id": "aura",
+     "img": "vendor_core/assets/boss-aura.webp",
+     "name": "賽琳娜",
+     "title": "裁決之衡 · 以金色天秤裁決一切",
+     "cat": "hwd",
+     "stage": 30,
+     "pos": "50% 14%",
+     "place": "古城遺跡",
+     "placeFull": "古城遺跡（旅途中段）",
+     "placeDesc": "綠色禮服的賢者站在斷柱殘垣之間，手中的金色天秤秤的不是金銀，而是答題者的分寸。代表術式：裁決之衡。",
+     "taunt": "「古文明的足跡遍布世界，跟得上嗎？」"
+    },
+    {
+     "id": "revolte",
+     "img": "vendor_core/assets/boss-revolte.webp",
+     "name": "維克多",
+     "title": "猩紅使者 · 夜幕小鎮中操縱猩紅魔法",
+     "cat": "hmo",
+     "stage": 40,
+     "pos": "52% 22%",
+     "place": "北方小鎮",
+     "placeFull": "北方小鎮（月夜石板街）",
+     "placeDesc": "猩紅的魔力如緞帶般纏繞在他指尖，月夜下的小鎮街道，就是他的戰場。代表術式：猩紅魔法。",
+     "taunt": "「革命與戰爭改寫了世界，別把因果弄反。」"
+    },
+    {
+     "id": "fake",
+     "img": "vendor_core/assets/boss-fake.webp",
+     "name": "幻鏡之影",
+     "title": "最終魔王 · 古王陵墓深處的鏡影法師",
+     "cat": "htw",
+     "stage": 50,
+     "pos": "50% 32%",
+     "place": "古王陵墓",
+     "placeFull": "古王陵墓（旅途最北端）",
+     "placeDesc": "陵墓深處的精靈法師，月亮法杖揮出的每一道術式都像鏡中倒影——分不清真偽，就走不出陵墓。代表術式：幻鏡魔法。",
+     "taunt": "「我看過你答的每一道題。來吧，走完這段歷史長河。」"
+    }
+   ],
+   "bankFile": "banks/his.json",
+   "egg": {
+    "name": "寶箱怪（歷史寶箱怪）",
+    "desc": "闖關途中會隨機現身的寶箱書，肚裡全是年表——遇到牠，就代表你的年代與事件因果題來了，答對才放你走。"
+   }
+  },
+  {
+   "key": "geo",
+   "name": "地理",
+   "cats": [
+    "gphy",
+    "gtw",
+    "gcn",
+    "gwd"
+   ],
+   "expKey": "social",
+   "progressLeft": "地圖與自然地理 13 · 台灣地理 12 · 中國與東亞地理 12 · 世界地理 13",
+   "hero": "一局固定 50 題，題型照國中地理（台灣、中國、世界地理）設計：地圖與自然地理約 26%、台灣地理約 24%、中國與東亞地理約 24%、世界地理約 26%。每 10 題一位魔王守關——蝕影賢者莫爾加、蒼炎赤龍、裁決之衡賽琳娜、猩紅使者維克多，最後是幻鏡之影。你只有 3 滴血，答錯扣 1 滴；打贏魔王回 1 滴。每題答完都會逐一說明 A、B、C、D 四個選項各自對或錯的理由。題目範圍嚴格限國中地理（台灣、中國、世界地理），全部自創，不抄會考原題。",
+   "mix": "照國中地理（台灣、中國、世界地理）的範圍設計：地圖與自然地理（地圖判讀、經緯度、氣候、地形、水文與自然災害）；台灣地理（台灣地形氣候水文、人口產業、區域發展與環境議題）；中國與東亞地理（中國地形氣候河川人口產業、東北亞與東南亞區域特色）；世界地理（各洲自然與人文、人口都市、資源環境與全球議題）。每局從各類題庫隨機抽題、不重複。",
+   "expNote": "第一關魔王<b>莫爾加</b>需要<b>社會 10 分</b>才能挑戰（各區的第一關條件各看該科經驗，分開計算）；第一關社會經驗上限 10 分，滿了就不再累積，打過莫爾加才能前往第二關繼續累積。在地理區打贏小怪加的是社會經驗；魔法使等級各區共用，打過魔王就升一級。",
+   "foot": "地理題庫共 600 題：地圖與自然地理 150 題、台灣地理 150 題、中國與東亞地理 150 題、世界地理 150 題，難、易各半（難 300 題、易 300 題）。範圍嚴格限國中地理（台灣、中國、世界地理），不含高中內容，題目皆為自創，不使用會考原題。每題附解析與四個選項的逐項理由。",
+   "endDesc": "幻鏡之影的鏡面碎了一地。你用地圖與自然地理・台灣地理・中國與東亞地理・世界地理，一路打穿五位魔王——這趟旅程，值得在會考考卷上記一功。",
+   "apprentice": "見習旅人",
+   "mid": "中段魔王最考驗圖表判讀與區域比較，把概念再練穩。",
+   "plan": [
+    {
+     "boss": 0,
+     "gphy": 3,
+     "gtw": 2,
+     "gcn": 2,
+     "gwd": 2
+    },
+    {
+     "boss": 1,
+     "gphy": 2,
+     "gtw": 3,
+     "gcn": 2,
+     "gwd": 2
+    },
+    {
+     "boss": 2,
+     "gphy": 2,
+     "gtw": 2,
+     "gcn": 3,
+     "gwd": 2
+    },
+    {
+     "boss": 3,
+     "gphy": 2,
+     "gtw": 2,
+     "gcn": 2,
+     "gwd": 3
+    },
+    {
+     "boss": 4,
+     "gphy": 2,
+     "gtw": 2,
+     "gcn": 2,
+     "gwd": 3
+    }
+   ],
+   "bosses": [
+    {
+     "id": "qual",
+     "img": "vendor_core/assets/boss-qual.webp",
+     "name": "莫爾加",
+     "title": "蝕影賢者 · 羊角面具與紫色魔法陣",
+     "cat": "gphy",
+     "stage": 10,
+     "pos": "66% 28%",
+     "place": "峽谷遺跡",
+     "placeFull": "峽谷遺跡（南部邊境以北）",
+     "placeDesc": "守在晨曦王都北上之路的第一道關卡，羊角面具下看不見表情，抬手就是一整座紫色魔法陣。代表術式：蝕影魔法。",
+     "taunt": "「經緯度與氣候圖，先學會看地圖再說。」"
+    },
+    {
+     "id": "lugner",
+     "img": "vendor_core/assets/boss-lugner.webp",
+     "name": "蒼炎赤龍",
+     "title": "蒼炎赤龍 · 裂谷上空噴吐蒼藍火焰",
+     "cat": "gtw",
+     "stage": 20,
+     "pos": "52% 38%",
+     "place": "裂谷",
+     "placeFull": "裂谷（北方山道）",
+     "placeDesc": "盤踞在裂谷峭壁上的赤龍，雙翼遮天，口中噴出的不是紅焰，而是蒼藍色的龍炎。代表術式：蒼炎吐息。",
+     "taunt": "「台灣的地形與產業，你真的走透了嗎？」"
+    },
+    {
+     "id": "aura",
+     "img": "vendor_core/assets/boss-aura.webp",
+     "name": "賽琳娜",
+     "title": "裁決之衡 · 以金色天秤裁決一切",
+     "cat": "gcn",
+     "stage": 30,
+     "pos": "50% 14%",
+     "place": "古城遺跡",
+     "placeFull": "古城遺跡（旅途中段）",
+     "placeDesc": "綠色禮服的賢者站在斷柱殘垣之間，手中的金色天秤秤的不是金銀，而是答題者的分寸。代表術式：裁決之衡。",
+     "taunt": "「中國與東亞幅員遼闊，別在地圖上迷路。」"
+    },
+    {
+     "id": "revolte",
+     "img": "vendor_core/assets/boss-revolte.webp",
+     "name": "維克多",
+     "title": "猩紅使者 · 夜幕小鎮中操縱猩紅魔法",
+     "cat": "gwd",
+     "stage": 40,
+     "pos": "52% 22%",
+     "place": "北方小鎮",
+     "placeFull": "北方小鎮（月夜石板街）",
+     "placeDesc": "猩紅的魔力如緞帶般纏繞在他指尖，月夜下的小鎮街道，就是他的戰場。代表術式：猩紅魔法。",
+     "taunt": "「世界各洲風土各異，眼界要夠寬。」"
+    },
+    {
+     "id": "fake",
+     "img": "vendor_core/assets/boss-fake.webp",
+     "name": "幻鏡之影",
+     "title": "最終魔王 · 古王陵墓深處的鏡影法師",
+     "cat": "gphy",
+     "stage": 50,
+     "pos": "50% 32%",
+     "place": "古王陵墓",
+     "placeFull": "古王陵墓（旅途最北端）",
+     "placeDesc": "陵墓深處的精靈法師，月亮法杖揮出的每一道術式都像鏡中倒影——分不清真偽，就走不出陵墓。代表術式：幻鏡魔法。",
+     "taunt": "「我看過你答的每一道題。來吧，環遊世界走到最後。」"
+    }
+   ],
+   "bankFile": "banks/geo.json",
+   "egg": {
+    "name": "寶箱怪（地理寶箱怪）",
+    "desc": "闖關途中會隨機現身的寶箱書，肚裡全是地圖——遇到牠，就代表你的地形氣候與地圖判讀題來了，答對才放你走。"
+   }
+  },
+  {
+   "key": "phy",
+   "name": "物理",
+   "cats": [
+    "pmec",
+    "pene",
+    "pwav",
+    "pele"
+   ],
+   "expKey": "science",
+   "progressLeft": "力與運動 13 · 功、能與熱 12 · 波、聲音與光 12 · 電與磁 13",
+   "hero": "一局固定 50 題，題型照國中理化物理部分（八、九年級）設計：力與運動約 26%、功、能與熱約 24%、波、聲音與光約 24%、電與磁約 26%。每 10 題一位魔王守關——蝕影賢者莫爾加、蒼炎赤龍、裁決之衡賽琳娜、猩紅使者維克多，最後是幻鏡之影。你只有 3 滴血，答錯扣 1 滴；打贏魔王回 1 滴。每題答完都會逐一說明 A、B、C、D 四個選項各自對或錯的理由。題目範圍嚴格限國中理化物理部分（八、九年級），全部自創，不抄會考原題。",
+   "mix": "照國中理化物理部分（八、九年級）的範圍設計：力與運動（速度加速度、牛頓定律、摩擦力、壓力浮力、簡單機械）；功、能與熱（功與功率、動能位能、能量轉換、溫度熱量與比熱）；波、聲音與光（波的性質、聲音三要素、光的反射折射、透鏡成像與顏色）；電與磁（靜電、電流電壓電阻、歐姆定律、電功率、磁場與電磁感應）。每局從各類題庫隨機抽題、不重複。",
+   "expNote": "第一關魔王<b>莫爾加</b>需要<b>理化 10 分</b>才能挑戰（各區的第一關條件各看該科經驗，分開計算）；第一關理化經驗上限 10 分，滿了就不再累積，打過莫爾加才能前往第二關繼續累積。在物理區打贏小怪加的是理化經驗；魔法使等級各區共用，打過魔王就升一級。",
+   "foot": "物理題庫共 600 題：力與運動 150 題、功、能與熱 150 題、波、聲音與光 150 題、電與磁 150 題，難、易各半（難 300 題、易 300 題）。範圍嚴格限國中理化物理部分（八、九年級），不含高中內容，題目皆為自創，不使用會考原題。每題附解析與四個選項的逐項理由。",
+   "endDesc": "幻鏡之影的鏡面碎了一地。你用力與運動・功、能與熱・波、聲音與光・電與磁，一路打穿五位魔王——這趟旅程，值得在會考考卷上記一功。",
+   "apprentice": "見習力學學徒",
+   "mid": "中段魔王最考驗計算與實驗判讀，把公式再練穩。",
+   "plan": [
+    {
+     "boss": 0,
+     "pmec": 3,
+     "pene": 2,
+     "pwav": 2,
+     "pele": 2
+    },
+    {
+     "boss": 1,
+     "pmec": 2,
+     "pene": 3,
+     "pwav": 2,
+     "pele": 2
+    },
+    {
+     "boss": 2,
+     "pmec": 2,
+     "pene": 2,
+     "pwav": 3,
+     "pele": 2
+    },
+    {
+     "boss": 3,
+     "pmec": 2,
+     "pene": 2,
+     "pwav": 2,
+     "pele": 3
+    },
+    {
+     "boss": 4,
+     "pmec": 2,
+     "pene": 2,
+     "pwav": 2,
+     "pele": 3
+    }
+   ],
+   "bosses": [
+    {
+     "id": "qual",
+     "img": "vendor_core/assets/boss-qual.webp",
+     "name": "莫爾加",
+     "title": "蝕影賢者 · 羊角面具與紫色魔法陣",
+     "cat": "pmec",
+     "stage": 10,
+     "pos": "66% 28%",
+     "place": "峽谷遺跡",
+     "placeFull": "峽谷遺跡（南部邊境以北）",
+     "placeDesc": "守在晨曦王都北上之路的第一道關卡，羊角面具下看不見表情，抬手就是一整座紫色魔法陣。代表術式：蝕影魔法。",
+     "taunt": "「力與運動的法則，一步算錯就全盤皆輸。」"
+    },
+    {
+     "id": "lugner",
+     "img": "vendor_core/assets/boss-lugner.webp",
+     "name": "蒼炎赤龍",
+     "title": "蒼炎赤龍 · 裂谷上空噴吐蒼藍火焰",
+     "cat": "pene",
+     "stage": 20,
+     "pos": "52% 38%",
+     "place": "裂谷",
+     "placeFull": "裂谷（北方山道）",
+     "placeDesc": "盤踞在裂谷峭壁上的赤龍，雙翼遮天，口中噴出的不是紅焰，而是蒼藍色的龍炎。代表術式：蒼炎吐息。",
+     "taunt": "「能量不會消失，只會轉換——你追得上嗎？」"
+    },
+    {
+     "id": "aura",
+     "img": "vendor_core/assets/boss-aura.webp",
+     "name": "賽琳娜",
+     "title": "裁決之衡 · 以金色天秤裁決一切",
+     "cat": "pwav",
+     "stage": 30,
+     "pos": "50% 14%",
+     "place": "古城遺跡",
+     "placeFull": "古城遺跡（旅途中段）",
+     "placeDesc": "綠色禮服的賢者站在斷柱殘垣之間，手中的金色天秤秤的不是金銀，而是答題者的分寸。代表術式：裁決之衡。",
+     "taunt": "「波與光的速度，你的反應跟得上嗎？」"
+    },
+    {
+     "id": "revolte",
+     "img": "vendor_core/assets/boss-revolte.webp",
+     "name": "維克多",
+     "title": "猩紅使者 · 夜幕小鎮中操縱猩紅魔法",
+     "cat": "pele",
+     "stage": 40,
+     "pos": "52% 22%",
+     "place": "北方小鎮",
+     "placeFull": "北方小鎮（月夜石板街）",
+     "placeDesc": "猩紅的魔力如緞帶般纏繞在他指尖，月夜下的小鎮街道，就是他的戰場。代表術式：猩紅魔法。",
+     "taunt": "「電與磁互相牽引，小心觸電。」"
+    },
+    {
+     "id": "fake",
+     "img": "vendor_core/assets/boss-fake.webp",
+     "name": "幻鏡之影",
+     "title": "最終魔王 · 古王陵墓深處的鏡影法師",
+     "cat": "pmec",
+     "stage": 50,
+     "pos": "50% 32%",
+     "place": "古王陵墓",
+     "placeFull": "古王陵墓（旅途最北端）",
+     "placeDesc": "陵墓深處的精靈法師，月亮法杖揮出的每一道術式都像鏡中倒影——分不清真偽，就走不出陵墓。代表術式：幻鏡魔法。",
+     "taunt": "「我看過你答的每一道題。來吧，用物理法則走到最後。」"
+    }
+   ],
+   "bankFile": "banks/phy.json",
+   "egg": {
+    "name": "寶箱怪（物理寶箱怪）",
+    "desc": "闖關途中會隨機現身的寶箱書，肚裡全是公式——遇到牠，就代表你的力與運動、電路計算題來了，答對才放你走。"
+   }
+  },
+  {
+   "key": "math",
+   "name": "數學",
+   "cats": [
+    "mnum",
+    "malg",
+    "mgeo",
+    "mfun"
+   ],
+   "expKey": "math",
+   "progressLeft": "數與量 13 · 代數與方程式 12 · 幾何 12 · 函數統計與機率 13",
+   "hero": "一局固定 50 題，題型照國中數學（七至九年級）設計：數與量約 26%、代數與方程式約 24%、幾何約 24%、函數統計與機率約 26%。每 10 題一位魔王守關——蝕影賢者莫爾加、蒼炎赤龍、裁決之衡賽琳娜、猩紅使者維克多，最後是幻鏡之影。你只有 3 滴血，答錯扣 1 滴；打贏魔王回 1 滴。每題答完都會逐一說明 A、B、C、D 四個選項各自對或錯的理由。題目範圍嚴格限國中數學（七至九年級），全部自創，不抄會考原題。",
+   "mix": "照國中數學（七至九年級）的範圍設計：數與量（整數分數運算、指數與科學記號、根號、比與比例、百分率）；代數與方程式（一元與二元方程式、一元二次、乘法公式因式分解、不等式、數列）；幾何（角度平行、三角形全等相似、圓、勾股定理、面積體積）；函數統計與機率（一次二次函數、統計圖表、平均中位數眾數、機率基礎）。每局從各類題庫隨機抽題、不重複。",
+   "expNote": "第一關魔王<b>莫爾加</b>需要<b>數學 10 分</b>才能挑戰（各區的第一關條件各看該科經驗，分開計算）；第一關數學經驗上限 10 分，滿了就不再累積，打過莫爾加才能前往第二關繼續累積。在數學區打贏小怪加的是數學經驗；魔法使等級各區共用，打過魔王就升一級。",
+   "foot": "數學題庫共 600 題：數與量 150 題、代數與方程式 150 題、幾何 150 題、函數統計與機率 150 題，難、易各半（難 300 題、易 300 題）。範圍嚴格限國中數學（七至九年級），不含高中內容，題目皆為自創，不使用會考原題。每題附解析與四個選項的逐項理由。",
+   "endDesc": "幻鏡之影的鏡面碎了一地。你用數與量・代數與方程式・幾何・函數統計與機率，一路打穿五位魔王——這趟旅程，值得在會考考卷上記一功。",
+   "apprentice": "見習算術學徒",
+   "mid": "中段魔王最考驗幾何與方程式，把步驟再練穩。",
+   "plan": [
+    {
+     "boss": 0,
+     "mnum": 3,
+     "malg": 2,
+     "mgeo": 2,
+     "mfun": 2
+    },
+    {
+     "boss": 1,
+     "mnum": 2,
+     "malg": 3,
+     "mgeo": 2,
+     "mfun": 2
+    },
+    {
+     "boss": 2,
+     "mnum": 2,
+     "malg": 2,
+     "mgeo": 3,
+     "mfun": 2
+    },
+    {
+     "boss": 3,
+     "mnum": 2,
+     "malg": 2,
+     "mgeo": 2,
+     "mfun": 3
+    },
+    {
+     "boss": 4,
+     "mnum": 2,
+     "malg": 2,
+     "mgeo": 2,
+     "mfun": 3
+    }
+   ],
+   "bosses": [
+    {
+     "id": "qual",
+     "img": "vendor_core/assets/boss-qual.webp",
+     "name": "莫爾加",
+     "title": "蝕影賢者 · 羊角面具與紫色魔法陣",
+     "cat": "mnum",
+     "stage": 10,
+     "pos": "66% 28%",
+     "place": "峽谷遺跡",
+     "placeFull": "峽谷遺跡（南部邊境以北）",
+     "placeDesc": "守在晨曦王都北上之路的第一道關卡，羊角面具下看不見表情，抬手就是一整座紫色魔法陣。代表術式：蝕影魔法。",
+     "taunt": "「數字不會說謊，算錯一步就露餡。」"
+    },
+    {
+     "id": "lugner",
+     "img": "vendor_core/assets/boss-lugner.webp",
+     "name": "蒼炎赤龍",
+     "title": "蒼炎赤龍 · 裂谷上空噴吐蒼藍火焰",
+     "cat": "malg",
+     "stage": 20,
+     "pos": "52% 38%",
+     "place": "裂谷",
+     "placeFull": "裂谷（北方山道）",
+     "placeDesc": "盤踞在裂谷峭壁上的赤龍，雙翼遮天，口中噴出的不是紅焰，而是蒼藍色的龍炎。代表術式：蒼炎吐息。",
+     "taunt": "「方程式的未知數，藏在你看不見的地方。」"
+    },
+    {
+     "id": "aura",
+     "img": "vendor_core/assets/boss-aura.webp",
+     "name": "賽琳娜",
+     "title": "裁決之衡 · 以金色天秤裁決一切",
+     "cat": "mgeo",
+     "stage": 30,
+     "pos": "50% 14%",
+     "place": "古城遺跡",
+     "placeFull": "古城遺跡（旅途中段）",
+     "placeDesc": "綠色禮服的賢者站在斷柱殘垣之間，手中的金色天秤秤的不是金銀，而是答題者的分寸。代表術式：裁決之衡。",
+     "taunt": "「幾何的線條之間，全是陷阱與證明。」"
+    },
+    {
+     "id": "revolte",
+     "img": "vendor_core/assets/boss-revolte.webp",
+     "name": "維克多",
+     "title": "猩紅使者 · 夜幕小鎮中操縱猩紅魔法",
+     "cat": "mfun",
+     "stage": 40,
+     "pos": "52% 22%",
+     "place": "北方小鎮",
+     "placeFull": "北方小鎮（月夜石板街）",
+     "placeDesc": "猩紅的魔力如緞帶般纏繞在他指尖，月夜下的小鎮街道，就是他的戰場。代表術式：猩紅魔法。",
+     "taunt": "「函數與機率，命運也可以計算。」"
+    },
+    {
+     "id": "fake",
+     "img": "vendor_core/assets/boss-fake.webp",
+     "name": "幻鏡之影",
+     "title": "最終魔王 · 古王陵墓深處的鏡影法師",
+     "cat": "mnum",
+     "stage": 50,
+     "pos": "50% 32%",
+     "place": "古王陵墓",
+     "placeFull": "古王陵墓（旅途最北端）",
+     "placeDesc": "陵墓深處的精靈法師，月亮法杖揮出的每一道術式都像鏡中倒影——分不清真偽，就走不出陵墓。代表術式：幻鏡魔法。",
+     "taunt": "「我看過你答的每一道題。來吧，解完最後一題。」"
+    }
+   ],
+   "bankFile": "banks/math.json",
+   "egg": {
+    "name": "寶箱怪（數學寶箱怪）",
+    "desc": "闖關途中會隨機現身的寶箱書，肚裡全是算式——遇到牠，就代表你的方程式與幾何題來了，算對才放你走。"
+   }
+  }
+ ],
+ "expSubjects": [
+  {
+   "key": "chinese",
+   "name": "國文",
+   "cap": 10,
+   "live": true
+  },
+  {
+   "key": "english",
+   "name": "英文",
+   "cap": 10,
+   "live": true
+  },
+  {
+   "key": "math",
+   "name": "數學",
+   "cap": 10,
+   "live": true
+  },
+  {
+   "key": "science",
+   "name": "理化",
+   "cap": 10,
+   "live": true
+  },
+  {
+   "key": "social",
+   "name": "社會",
+   "cap": 10,
+   "live": true
+  }
+ ],
+ "stage1": {
+  "title": "九級魔法使",
+  "bossStage": 10,
+  "bossReq": {
+   "chinese": 10,
+   "english": 10,
+   "science": 10,
+   "math": 10,
+   "social": 10
+  }
+ },
+ "catSubject": {
+  "wen": "chinese",
+  "ti": "chinese",
+  "zi": "chinese",
+  "yue": "chinese",
+  "phr": "english",
+  "ten": "english",
+  "gra": "english",
+  "mat": "science",
+  "rxn": "science",
+  "acid": "science",
+  "org": "science",
+  "bcel": "science",
+  "bphy": "science",
+  "bgen": "science",
+  "beco": "science",
+  "htw": "social",
+  "hcn": "social",
+  "hwd": "social",
+  "hmo": "social",
+  "gphy": "social",
+  "gtw": "social",
+  "gcn": "social",
+  "gwd": "social",
+  "pmec": "science",
+  "pene": "science",
+  "pwav": "science",
+  "pele": "science",
+  "mnum": "math",
+  "malg": "math",
+  "mgeo": "math",
+  "mfun": "math"
+ },
+ "startStop": {
+  "name": "晨曦王都",
+  "placeFull": "晨曦王都／南部邊境",
+  "placeDesc": "旅途起點。從南部的晨曦王都出發，沿著地圖上的虛線一路向北，經過峽谷、裂谷、古城遺跡與北方小鎮，最後抵達古王陵墓。"
+ },
+ "texts": {
+  "HERO_ZH_SUB": "一局固定 50 題，題型比例照會考配分設計：文言文 30%、題詞・對聯 30%、字音字形與成語 20%、白話文閱讀測驗 20%。每 10 題一位魔王守關——蝕影賢者莫爾加、蒼炎赤龍、裁決之衡賽琳娜、猩紅使者維克多，最後是幻鏡之影。你只有 3 滴血，答錯扣 1 滴；打贏魔王回 1 滴。每題答完都會逐一說明 A、B、C、D 四個選項各自對或錯的理由。",
+  "HERO_EN_SUB": "一局固定 50 題，題型照國中會考英文設計：片語約 34%、時態約 34%、文法約 32%。每 10 題一位魔王守關——蝕影賢者莫爾加、蒼炎赤龍、裁決之衡賽琳娜、猩紅使者維克多，最後是幻鏡之影。你只有 3 滴血，答錯扣 1 滴；打贏魔王回 1 滴。每題答完都會逐一說明 A、B、C、D 四個選項各自對或錯的理由。題目取材自國中 1200 單字、可數名詞、現在完成式、被動語態等會考範圍，全部自創，不抄會考原題。",
+  "HERO_CHEM_SUB": "一局固定 50 題，題型照國中會考自然科理化化學部分設計：物質與原子約 26%、化學反應與計量約 24%、酸鹼鹽約 24%、氧化還原・電化學・有機約 26%。每 10 題一位魔王守關——蝕影賢者莫爾加、蒼炎赤龍、裁決之衡賽琳娜、猩紅使者維克多，最後是幻鏡之影。你只有 3 滴血，答錯扣 1 滴；打贏魔王回 1 滴。每題答完都會逐一說明 A、B、C、D 四個選項各自對或錯的理由。題目範圍嚴格限國中八、九年級理化化學，全部自創，不抄會考原題。",
+  "MIX_ZH_LEAD": "照 111 年教育會考國文的題型分布設計：文言字義與句意、文言斷句、文言題組；字音字形、詞語與成語運用、修辭判斷；題詞、賀詞、輓聯、對聯配對、上下聯與平仄場合判斷；白話文閱讀主旨、推論、圖表與題組閱讀。每局從各類題庫隨機抽題、不重複。",
+  "MIX_CHEM_LEAD": "照國中會考自然科理化化學部分的範圍設計：物質性質與分離、溶液濃度、原子與週期表、化學式；反應式平衡、質量守恆、莫耳與反應計量、反應速率；酸鹼鹽、pH 定性判讀、電解質與沉澱；氧化還原、金屬活性、電池電解電鍍、有機化合物與聚合物。每局從各類題庫隨機抽題、不重複。",
+  "MIX_EN_LEAD": "照國中會考英文的範圍設計：片語（片語動詞、固定搭配、介系詞片語、國中 1200 單字活用）、時態（現在式、過去式、未來式、進行式、現在完成式）、文法（可數與不可數名詞、冠詞、被動語態、比較級、關係代名詞、條件句等）。每局從各類題庫隨機抽題、不重複。",
+  "EXP_ZH_NOTE": "第一關魔王<b>莫爾加</b>需要<b>國文 10 分</b>才能挑戰（各區的第一關條件各看該科經驗，分開計算）；第一關國文經驗上限 10 分，滿了就不再累積，打過莫爾加才能前往第二關繼續累積。八科（國文、英文、化學、生物、歷史、地理、物理、數學）皆已開放，化學／生物／物理共用理化經驗、歷史／地理共用社會經驗；魔法使等級各區共用。",
+  "EXP_CHEM_NOTE": "第一關魔王<b>莫爾加</b>需要<b>理化 10 分</b>才能挑戰（各區第一關條件各看該區經驗，分開計算）；第一關理化經驗上限 10 分，滿了就不再累積，打過莫爾加才能前往第二關繼續累積。在化學區打贏小怪加的是理化經驗；魔法使等級各區共用，打過魔王就升一級。",
+  "EXP_EN_NOTE": "第一關魔王<b>莫爾加</b>需要<b>英文 10 分</b>才能挑戰（各區的第一關條件各看該科經驗，分開計算）；第一關英文經驗上限 10 分，滿了就不再累積，打過莫爾加才能前往第二關繼續累積。在英文區打贏小怪加的是英文經驗，不是國文；八科皆已開放，魔法使等級各區共用，打過魔王就升一級。"
+ },
+ "minions": [
+  {
+   "name": "字音小妖",
+   "title": "趴在注音符號上的小妖",
+   "kind": "bat",
+   "color": "#7048e8",
+   "img": "vendor_core/assets/minion-bat.webp",
+   "taunt": "「注音符號在我手上，你唸得對嗎？」"
+  },
+  {
+   "name": "形近字精靈",
+   "title": "長得超像的雙胞胎",
+   "kind": "slime",
+   "color": "#4dabf7",
+   "img": "vendor_core/assets/minion-slime.webp",
+   "taunt": "「噗嚕噗嚕……『截』和『節』，你分得出來嗎？」"
+  },
+  {
+   "name": "句讀寶箱怪",
+   "title": "會咬人的寶箱書 · 肚裡全是標點",
+   "kind": "mimic",
+   "color": "#e8590c",
+   "img": "vendor_core/assets/minion-mimic.webp",
+   "taunt": "「我才不是寶箱……好吧我是。斷句斷對就放你走。」"
+  },
+  {
+   "name": "成語書蟲",
+   "title": "提燈夜讀的書蟲",
+   "kind": "owl",
+   "color": "#0ca678",
+   "img": "vendor_core/assets/minion-owl.webp",
+   "taunt": "「我啃完整本成語典，你呢？」"
+  },
+  {
+   "name": "詞語野狼",
+   "title": "草原上的獵手",
+   "kind": "wolf",
+   "color": "#5c7cfa",
+   "img": "vendor_core/assets/minion-wolf.webp",
+   "taunt": "「嗷嗚！選錯近義詞，我就咬你一口血。」"
+  },
+  {
+   "name": "文言骷髏兵",
+   "title": "遺跡裡的骷髏法師",
+   "kind": "skeleton",
+   "color": "#868e96",
+   "img": "vendor_core/assets/minion-skeleton.webp",
+   "taunt": "「咯咯咯……我生前背過整本論語。」"
+  },
+  {
+   "name": "典故石像",
+   "title": "石頭做的小怪",
+   "kind": "golem",
+   "color": "#748ffc",
+   "img": "vendor_core/assets/minion-golem.webp",
+   "taunt": "「……（它好像在等你說出臥薪嘗膽是誰的故事）」"
+  },
+  {
+   "name": "題詞黑騎士",
+   "title": "披甲守著賀詞輓聯",
+   "kind": "knight",
+   "color": "#495057",
+   "img": "vendor_core/assets/minion-knight.webp",
+   "taunt": "「賀詞輓聯用錯場合，可是會被我一劍挑飛的。」"
+  },
+  {
+   "name": "閱讀樹精",
+   "title": "活了千年的老樹精",
+   "kind": "treant",
+   "color": "#2b8a3e",
+   "img": "vendor_core/assets/minion-treant.webp",
+   "taunt": "「白話文的主旨藏在年輪裡，你讀得出來嗎？」"
+  },
+  {
+   "name": "圖表水晶蟹",
+   "title": "背著水晶的螃蟹",
+   "kind": "crab",
+   "color": "#9775fa",
+   "img": "vendor_core/assets/minion-crab.webp",
+   "taunt": "「圖表題的數字都在我背上，看仔細再選。」"
+  }
+ ],
+ "enMinions": [
+  {
+   "name": "單字小妖",
+   "title": "趴在單字卡上的小妖",
+   "kind": "bat",
+   "color": "#7048e8",
+   "img": "vendor_core/assets/minion-bat.webp",
+   "taunt": "「國中 1200 單字我全背完了，你呢？記住：看到 every day、usually 就是一般現在式，講習慣和事實。」"
+  },
+  {
+   "name": "片語精靈",
+   "title": "長得超像的雙胞胎",
+   "kind": "slime",
+   "color": "#4dabf7",
+   "img": "vendor_core/assets/minion-slime.webp",
+   "taunt": "「噗嚕噗嚕……look after 和 look for 分得出來嗎？看到 now、Look! 就用現在進行式 be＋V-ing。」"
+  },
+  {
+   "name": "文法寶箱怪",
+   "title": "會咬人的寶箱書 · 肚裡全是文法規則",
+   "kind": "mimic",
+   "color": "#e8590c",
+   "img": "vendor_core/assets/minion-mimic.webp",
+   "taunt": "「我才不是寶箱……好吧我是。被動語態記住 be＋p.p.，主詞是被做的那個，答對就放你走。」"
+  },
+  {
+   "name": "分詞書蟲",
+   "title": "提燈夜讀的書蟲",
+   "kind": "owl",
+   "color": "#0ca678",
+   "img": "vendor_core/assets/minion-owl.webp",
+   "taunt": "「我啃完整本不規則動詞三態表，你呢？看到 yesterday、last night 就用過去式，別忘了不規則變化。」"
+  },
+  {
+   "name": "介系詞野狼",
+   "title": "草原上的獵手",
+   "kind": "wolf",
+   "color": "#5c7cfa",
+   "img": "vendor_core/assets/minion-wolf.webp",
+   "taunt": "「嗷嗚！in、on、at 選錯就咬你。過去某時正在做用 was/were＋V-ing，when 接短動作、while 接長動作。」"
+  },
+  {
+   "name": "完成式骷髏兵",
+   "title": "遺跡裡的骷髏法師",
+   "kind": "skeleton",
+   "color": "#868e96",
+   "img": "vendor_core/assets/minion-skeleton.webp",
+   "taunt": "「咯咯咯……我生前背過整本現在完成式。看到 since、for、already、yet 就用 have/has＋p.p.。」"
+  },
+  {
+   "name": "助動詞石像",
+   "title": "石頭做的小怪",
+   "kind": "golem",
+   "color": "#748ffc",
+   "img": "vendor_core/assets/minion-golem.webp",
+   "taunt": "「……（它在等你說出 must 和 have to 的差別）記住：can、must、will 後面一律接原形動詞。」"
+  },
+  {
+   "name": "不定詞黑騎士",
+   "title": "披甲守著 to 的騎士",
+   "kind": "knight",
+   "color": "#495057",
+   "img": "vendor_core/assets/minion-knight.webp",
+   "taunt": "「to 後面接什麼，想清楚再出劍。講未來用 will 或 be going to，看到 tomorrow 就往未來想。」"
+  },
+  {
+   "name": "閱讀樹精",
+   "title": "活了千年的老樹精",
+   "kind": "treant",
+   "color": "#2b8a3e",
+   "img": "vendor_core/assets/minion-treant.webp",
+   "taunt": "「主旨藏在年輪裡，讀得出來嗎？分清楚：過去式有明確過去時間，現在完成式強調和現在的關係。」"
+  },
+  {
+   "name": "數量水晶蟹",
+   "title": "背著水晶的螃蟹",
+   "kind": "crab",
+   "color": "#9775fa",
+   "img": "vendor_core/assets/minion-crab.webp",
+   "taunt": "「many、much、a few 都在我背上，看仔細。主詞是 he、she、it 時，一般現在式動詞要加 s 或 es。」"
+  }
+ ],
+ "genericMinions": [
+  {
+   "name": "夜行小妖",
+   "title": "趴在月亮邊的小妖",
+   "kind": "bat",
+   "color": "#7048e8",
+   "img": "vendor_core/assets/minion-bat.webp",
+   "taunt": "「夜色是我家，想過去先答對這一題！」"
+  },
+  {
+   "name": "彈跳史萊姆",
+   "title": "噗嚕噗嚕的雙胞胎",
+   "kind": "slime",
+   "color": "#4dabf7",
+   "img": "vendor_core/assets/minion-slime.webp",
+   "taunt": "「噗嚕噗嚕……看清楚題目再選，別跟我一樣晃來晃去。」"
+  },
+  {
+   "name": "寶箱怪",
+   "title": "會咬人的寶箱書",
+   "kind": "mimic",
+   "color": "#e8590c",
+   "img": "vendor_core/assets/minion-mimic.webp",
+   "taunt": "「我才不是寶箱……好吧我是。答對這一題就放你走。」"
+  },
+  {
+   "name": "提燈書蟲",
+   "title": "提燈夜讀的書蟲",
+   "kind": "owl",
+   "color": "#0ca678",
+   "img": "vendor_core/assets/minion-owl.webp",
+   "taunt": "「我啃完整座圖書館，你呢？」"
+  },
+  {
+   "name": "草原野狼",
+   "title": "草原上的獵手",
+   "kind": "wolf",
+   "color": "#5c7cfa",
+   "img": "vendor_core/assets/minion-wolf.webp",
+   "taunt": "「嗷嗚！選錯答案，我就咬你一口血。」"
+  },
+  {
+   "name": "遺跡骷髏兵",
+   "title": "遺跡裡的骷髏法師",
+   "kind": "skeleton",
+   "color": "#868e96",
+   "img": "vendor_core/assets/minion-skeleton.webp",
+   "taunt": "「咯咯咯……我在遺跡裡等了幾百年，就等你答錯。」"
+  },
+  {
+   "name": "守門石像",
+   "title": "石頭做的小怪",
+   "kind": "golem",
+   "color": "#748ffc",
+   "img": "vendor_core/assets/minion-golem.webp",
+   "taunt": "「……（它好像在等你先把題目讀完）」"
+  },
+  {
+   "name": "黑騎士",
+   "title": "披甲守路的騎士",
+   "kind": "knight",
+   "color": "#495057",
+   "img": "vendor_core/assets/minion-knight.webp",
+   "taunt": "「想從這裡過去，先答對我這一題。」"
+  },
+  {
+   "name": "古樹精",
+   "title": "活了千年的老樹精",
+   "kind": "treant",
+   "color": "#2b8a3e",
+   "img": "vendor_core/assets/minion-treant.webp",
+   "taunt": "「答案藏在年輪裡，慢慢想，別急。」"
+  },
+  {
+   "name": "水晶蟹",
+   "title": "背著水晶的螃蟹",
+   "kind": "crab",
+   "color": "#9775fa",
+   "img": "vendor_core/assets/minion-crab.webp",
+   "taunt": "「我背上的水晶亮晶晶，看仔細再選。」"
+  }
+ ],
+ "arenaBgs": [
+  [
+   {
+    "src": "vendor_core/assets/arena-village.webp",
+    "alt": "村莊——石板路與紅瓦小屋"
+   },
+   {
+    "src": "vendor_core/assets/arena-grassland.webp",
+    "alt": "草原——野花草坡與遠山"
+   }
+  ],
+  [
+   {
+    "src": "vendor_core/assets/arena-forest.webp",
+    "alt": "森林——苔痕古木與林間光束"
+   },
+   {
+    "src": "vendor_core/assets/arena-tower.webp",
+    "alt": "塔樓——草原上的古老石塔"
+   }
+  ],
+  [
+   {
+    "src": "vendor_core/assets/arena-ruins.webp",
+    "alt": "遺跡——藤蔓纏繞的古城拱門"
+   },
+   {
+    "src": "vendor_core/assets/arena-cliff.webp",
+    "alt": "海崖——海崖與拍岸浪花"
+   }
+  ],
+  [
+   {
+    "src": "vendor_core/assets/arena-canyon.webp",
+    "alt": "峽谷——陡峭岩壁夾著碎石谷底"
+   },
+   {
+    "src": "vendor_core/assets/arena-bridge.webp",
+    "alt": "吊橋——橫跨深谷的繩索吊橋"
+   }
+  ],
+  [
+   {
+    "src": "vendor_core/assets/arena-snowfield.webp",
+    "alt": "雪原——白雪原野與遠方雪山"
+   },
+   {
+    "src": "vendor_core/assets/arena-temple.webp",
+    "alt": "神殿——山壁前的石柱神殿"
+   }
+  ]
+ ]
+}
