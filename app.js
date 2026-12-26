@@ -1420,11 +1420,32 @@ function applyLoadedData(subj, banks, hsVocab){
   if(!els.length) return;
   function overlap(a,b){return a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;}
   setInterval(function(){
-    var zones=["q-options","review","wb-panel"].map(function(id){return document.getElementById(id);}).filter(function(z){return z&&z.offsetParent!==null;});
+    var zones=["q-options","review","wb-panel","hero-title"].map(function(id){return document.getElementById(id);}).concat([document.querySelector(".subj-picker")]).filter(function(z){return z&&z.offsetParent!==null;});
     if(!zones.length){els.forEach(function(e){e.classList.remove("avoid");});return;}
     els.forEach(function(e){
       var r=e.getBoundingClientRect();
       e.classList.toggle("avoid",zones.some(function(z){return overlap(r,z.getBoundingClientRect());}));
     });
   },400);
+})();
+
+/* stage5: 頂部下拉選單切換面板 */
+(function stage5Menu(){
+  var menu=document.getElementById("stage5-menu"); if(!menu) return;
+  menu.addEventListener("click",function(e){
+    var b=e.target.closest("[data-panel]"); if(!b) return;
+    var panel=document.getElementById(b.getAttribute("data-panel")); if(!panel) return;
+    var willOpen=!panel.classList.contains("open");
+    document.querySelectorAll(".menu-panel.open").forEach(function(x){x.classList.remove("open");});
+    if(willOpen){panel.classList.add("open");panel.scrollIntoView({behavior:"smooth",block:"start"});var act=b.getAttribute("data-action");if(act){var t=document.getElementById(act);if(t)setTimeout(function(){t.click();},350);}}
+    menu.removeAttribute("open");
+  });
+})();
+
+/* stage5.1: BS 進場點擊進入 + 地圖折疊展開 */
+(function bsEntry(){
+  var e=document.getElementById("bs-entry");
+  if(e){e.addEventListener("click",function(){e.classList.add("gone");});e.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){e.classList.add("gone");}});}
+  var jm=document.getElementById("jmap-game");
+  if(jm){jm.addEventListener("click",function(){jm.classList.toggle("expanded");});}
 })();

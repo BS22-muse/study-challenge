@@ -14,12 +14,29 @@
 </head>
 <body>
 <div class="hurt-vignette" aria-hidden="true"></div>
+<div id="bs-entry" role="button" tabindex="0" aria-label="點擊進入冒險" aria-label="BS Company 進場畫面">
+  <img src="assets/bs-entry.webp" alt="BS company 木牌招牌與喵老闆的咖啡廳進場畫面">
+  <div class="bs-badge">BS<span>Company</span></div>
+</div>
 <main class="wrap">
 
   <!-- ============ START ============ -->
   <div id="screen-start">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 2px 8px"><span id="version-badge" style="font-size:.9rem;font-weight:900;letter-spacing:.04em;color:var(--gold);border:1.5px solid var(--gold);border-radius:999px;padding:2px 12px">版本 v3.1.0（stage4）</span><span style="font-size:.82rem;color:var(--muted)">更新時間：2026-12-26</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 2px 8px"><span id="version-badge" style="font-size:.9rem;font-weight:900;letter-spacing:.04em;color:var(--gold);border:1.5px solid var(--gold);border-radius:999px;padding:2px 12px">版本 v3.2.0（stage5）</span><span style="font-size:.82rem;color:var(--muted)">更新時間：2026-12-26</span></div>
     <div class="hero">
+    <details class="stage5-menu" id="stage5-menu"><summary>☰ 選單</summary><nav>
+      <button type="button" data-panel="panel-rules">規則說明</button>
+      <button type="button" data-panel="panel-mix">題型比例</button>
+      <button type="button" data-panel="panel-boss">魔王名單</button>
+      <button type="button" data-panel="panel-save">存檔匯入匯出</button>
+      <button type="button" data-panel="panel-offline">離線說明</button>
+      <button type="button" data-panel="panel-testmode">測試模式</button>
+      <button type="button" data-panel="panel-exp">能力與經驗</button>
+      <button type="button" data-panel="panel-map">闖關地圖</button>
+      <button type="button" data-panel="panel-save" data-action="btn-records">破關記錄</button>
+      <button type="button" data-panel="panel-save" data-action="btn-wrongcats">錯題類型分析</button>
+    </nav></details>
+
       <div class="inner">
         <div class="kicker">每局 50 題 · 五大魔王 · 國中會考題型大冒險</div>
         <h1 id="hero-title">一段追憶之旅</h1>
@@ -52,7 +69,7 @@
       <div class="hero-photo"><img src="vendor_core/assets/hero-cover.webp" alt="三位旅人坐在池邊岩石上，背對畫面看著夕陽與新月"></div>
     </div>
 
-    <section class="block" style="margin-top:16px">
+    <section class="block menu-panel" id="panel-exp" style="margin-top:16px">
       <div class="exp-panel">
         <h3>目前能力 · 第一關頭銜：<span class="exp-title-name">九級魔法使</span></h3>
         <p class="exp-sub">打贏一隻小怪，就增加 1 點該科目的經驗值。經驗值會跟著闖關存檔一起儲存，繼續闖關、匯出／匯入都帶著走。</p>
@@ -62,7 +79,7 @@
       </div>
     </section>
 
-    <section class="block" style="margin-top:16px">
+    <section class="block menu-panel" id="panel-save" style="margin-top:16px">
       <div class="save-box">
         <h3>進度存檔</h3>
         <p id="save-status">目前沒有進行中的存檔。</p>
@@ -103,34 +120,34 @@
       </div>
     </section>
 
-    <div class="rules">
+    <div class="rules menu-panel" id="panel-rules">
       <div class="rule"><div class="big">50</div><h3>每局五十題</h3><p>固定 50 題一局：五個 10 題段落，每段最後一題是魔王戰，順序與比例都不變。</p></div>
       <div class="rule"><div class="big hearts-demo">♥♥♥</div><h3>3 滴血出發</h3><p>答錯扣 1 滴血，扣完立刻結算。打贏每位魔王回 1 滴血，最多帶 5 滴。</p></div>
       <div class="rule"><div class="big">5</div><h3>五大魔王</h3><p>第 10 題蝕影賢者莫爾加、第 20 題蒼炎赤龍、第 30 題裁決之衡賽琳娜、第 40 題猩紅使者維克多、第 50 題最終魔王幻鏡之影。魔王答錯不跳關，換一題再戰。</p></div>
       <div class="rule"><div class="big">A B C D</div><h3>逐選項解析</h3><p>每題答完不只給正解，還逐項說明四個選項為什麼對、為什麼錯；結算的錯題複習也完整保留。</p></div>
     </div>
 
-    <section class="block">
+    <section class="block menu-panel" id="panel-mix">
       <h2>每局 50 題・題型比例</h2>
       <p class="lead" id="mix-lead">科目資料載入中…每局 50 題照所選科目的題型比例出題，每 10 題一位魔王守關；載入完成後這裡會顯示該科的題型分布。每局從各類題庫隨機抽題、不重複。</p>
       <div class="mix-grid" id="mix-grid"></div>
     </section>
 
-    <section class="block">
+    <section class="block menu-panel" id="panel-boss">
       <h2>魔王名單</h2>
       <p class="lead">五位魔王各守一個 10 題段落。魔王題是該類較難的綜合陷阱題：選項每個都像對的，只能靠一個細節分勝負。</p>
       <div class="boss-roster5" id="boss-roster"></div>
       <div class="egg-card"><img src="vendor_core/assets/egg-mimic.webp" alt="寶箱怪：長著翅膀、張著利齒大嘴的寶箱書"><div><div class="egg-tag">彩蛋 · 隱藏小怪</div><b id="egg-name">寶箱怪</b><p id="egg-desc">闖關途中會隨機現身的寶箱書，答對才放你走。科目資料載入後會顯示這一科的彩蛋說明。</p></div></div>
     </section>
 
-    <section class="block">
+    <section class="block menu-panel" id="panel-map">
       <h2>闖關地圖</h2>
       <p class="lead">從南部的晨曦王都／南部邊境出發，沿著羊皮紙地圖上的虛線一路向北旅行：50 題就是地圖上的 50 個落腳點，每到一個點就有一隻小怪（或躲在寶箱裡的寶箱怪）等著你。走過的點會亮起金光，菱形點是魔王守關，魔王點旁標著魔王與地點，點一下還能看該站的說明；最北端古王陵墓裡是最終魔王幻鏡之影——打贏第 50 題，才算真正破關。</p>
       <div class="jmap jmap-full" id="jmap-home"></div>
       <div class="jmap-legend"><span><i class="dot"></i><b>已走過</b>的點</span><span><i class="dot dim"></i>尚未抵達的點</span><span><i class="dot bossd"></i>魔王守關（第 10／20／30／40／50 點）</span><span>點一下<b>起點或魔王點</b>，可以看該站的地點說明</span><span>Q 版小芙莉蓮站在起點晨曦王都，戰鬥與旅程地圖會跟著你的進度移動</span></div>
     </section>
 
-    <section class="block">
+    <section class="block menu-panel" id="panel-offline">
       <div class="offline-box">
         <h3>把遊戲傳給別人玩</h3>
         <p>這一版是<b>拆分版</b>：題庫、科目設定與圖片是外部檔案（<b>subjects.json</b>、<b>banks/</b>、<b>vendor_core/</b>），要用靜態伺服器開啟——在本資料夾執行 <b>python3 -m http.server 8000</b> 後開 <b>http://localhost:8000/</b>，或部署到 GitHub Pages 等靜態主機。直接雙擊 index.html（file://）瀏覽器會擋下讀取題庫 JSON，畫面上方會出現啟動說明。</p>
@@ -138,9 +155,9 @@
       </div>
     </section>
 
-    <footer class="foot" id="bank-foot"></footer>
+    <footer class="foot menu-panel" id="bank-foot"></footer>
 
-    <section class="block" style="margin-top:16px">
+    <section class="block menu-panel" id="panel-testmode" style="margin-top:16px">
       <div class="testmode-box">
         <h3>測試模式</h3>
         <p id="testmode-status">測試模式目前<b>關閉</b>：第一關魔王莫爾加需要該科經驗 <b>10 分</b>才能挑戰。</p>
