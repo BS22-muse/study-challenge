@@ -665,3 +665,10 @@ body.hurt .hurt-vignette{opacity:1}
 .frieren.avoid{translate:-92px 0;opacity:.28}
 .frieren.boy.avoid{translate:92px 0}
 .frieren.no-touch{scale:.82}
+
+/* stage4 P1: 首屏防跳動（載入中副標/經驗規則固定最小高度） */
+#hero-sub{min-height:5.1em}
+#exp-note{min-height:4.8em}
+@media (max-width:560px){#hero-sub{min-height:6.8em}#exp-note{min-height:6.4em}}
+/* stage4 P1: 無存檔時繼續按鈕列不佔位 */
+.actions .btn.hidden{display:none !important}
