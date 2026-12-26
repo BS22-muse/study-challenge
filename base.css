@@ -1,0 +1,35 @@
+/* vendor_core/base.css — 低頻：CSS 變數、深色模式、reset、基礎排版（原 <style> 開頭段，原樣搬移） */
+
+:root{
+  --bg:#dde3ee; --bg2:#c9d2e4; --panel:#ffffff; --panel2:#eef1f8;
+  --ink:#1a2338; --muted:#526078; --line:#bfc9dd;
+  --gold:#a87b0a; --gold-bright:#d99a06; --navy:#131f3a;
+  --good:#178a4c; --good-bg:#e2f5e9; --bad:#b3272d; --bad-bg:#fbe9e9;
+  --accent:#33517e; --shadow:0 10px 30px rgba(19,31,58,.16);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a1122; --bg2:#0e1730; --panel:#16213c; --panel2:#1d2a4c;
+    --ink:#eef1fa; --muted:#a5b2cc; --line:#2c3c64;
+    --gold:#e3aa2e; --gold-bright:#f5c451;
+    --good:#4ade80; --good-bg:#123524; --bad:#ff7b7b; --bad-bg:#3d1a22;
+    --accent:#84a6e8; --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink);
+  font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  background:
+    radial-gradient(1100px 520px at 85% -10%, rgba(217,154,6,.18), transparent 60%),
+    radial-gradient(900px 600px at -10% 0%, rgba(179,39,45,.14), transparent 55%),
+    linear-gradient(180deg,var(--bg),var(--bg2));
+  min-height:100vh;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button{font:inherit;cursor:pointer;min-height:2.25rem}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 48px}
+.serif{font-family:"Noto Serif TC","Noto Sans TC",serif}
+.hidden{display:none !important}
+
